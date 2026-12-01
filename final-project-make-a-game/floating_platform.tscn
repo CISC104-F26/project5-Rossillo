@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bfbtvce3ojkwt"]
+
+[ext_resource type="Script" uid="uid://myl4wwclyjqk" path="res://floating_platform.gd" id="1_atcpt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_v67jn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v67jn"]
+size = Vector2(250, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3am7"]
+size = Vector2(3, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhk28"]
+size = Vector2(245, 3)
+
+[node name="Floating Platform" type="StaticBody2D" unique_id=1449734756]
+script = ExtResource("1_atcpt")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1494690219]
+scale = Vector2(250, 60)
+mesh = SubResource("BoxMesh_v67jn")
+
+[node name="Safe Space" type="CollisionShape2D" parent="." unique_id=2035181950]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_v67jn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2143608356]
+
+[node name="Kill Zone Left" type="CollisionShape2D" parent="Area2D" unique_id=1897862916]
+position = Vector2(-123.5, 1.5)
+shape = SubResource("RectangleShape2D_w3am7")
+debug_color = Color(0.7005311, 0, 0.15080509, 0.41960785)
+
+[node name="Kill Zone Bottom" type="CollisionShape2D" parent="Area2D" unique_id=2028404214]
+position = Vector2(2.5, 28.5)
+shape = SubResource("RectangleShape2D_dhk28")
+debug_color = Color(0.7019608, 0, 0.14901961, 0.41960785)

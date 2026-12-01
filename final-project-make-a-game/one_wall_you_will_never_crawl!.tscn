@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bovuo2g724wo8"]
+
+[ext_resource type="Script" uid="uid://c8qc1dwsyso3v" path="res://one_wall_you_will_never_crawl!.gd" id="1_buubb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_v67jn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3am7"]
+size = Vector2(60, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhk28"]
+size = Vector2(1, 54)
+
+[node name="ONE WALL YOU WILL NEVER CRAWL!" type="StaticBody2D" unique_id=1081868424]
+script = ExtResource("1_buubb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=2071718242]
+position = Vector2(30, 0)
+scale = Vector2(120, 60)
+mesh = SubResource("BoxMesh_v67jn")
+
+[node name="Safe Space" type="CollisionShape2D" parent="." unique_id=1450763928]
+position = Vector2(30, -29)
+scale = Vector2(2.0000002, 1)
+shape = SubResource("RectangleShape2D_w3am7")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=196678770]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=537344882]
+position = Vector2(-29.5, 0)
+shape = SubResource("RectangleShape2D_dhk28")
+debug_color = Color(0.97685426, 0.14505893, 0.12300054, 0.41960785)
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="." unique_id=1064587952]
+position = Vector2(226, -31.499998)
+scale = Vector2(130, 123.000015)
+mesh = SubResource("BoxMesh_v67jn")
+
+[node name="Safe Space2" type="CollisionShape2D" parent="." unique_id=279386136]
+position = Vector2(226, -92.00001)
+scale = Vector2(2.1599987, 1)
+shape = SubResource("RectangleShape2D_w3am7")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=638501601]
+position = Vector2(191, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1689432969]
+position = Vector2(-29.5, -29.999998)
+scale = Vector2(1, 2.1200001)
+shape = SubResource("RectangleShape2D_dhk28")
+debug_color = Color(0.97685426, 0.14505893, 0.12300054, 0.41960785)

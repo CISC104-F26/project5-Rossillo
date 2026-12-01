@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bymauy1a1lbfw"]
+
+[ext_resource type="Script" uid="uid://cohnjqgkpnx32" path="res://the_three_amigos.gd" id="1_4huqa"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_w3am7"]
+
+[node name="The Three Amigos" type="Area2D" unique_id=264700147]
+script = ExtResource("1_4huqa")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=913950450]
+rotation = 3.1415927
+scale = Vector2(60, 60)
+mesh = SubResource("PrismMesh_w3am7")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1124960478]
+polygon = PackedVector2Array(0, -30, 30, 29, -30, 29)
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="." unique_id=2081025178]
+position = Vector2(-165.00002, -1.1723956e-12)
+rotation = 3.1415927
+scale = Vector2(60, 60)
+mesh = SubResource("PrismMesh_w3am7")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="." unique_id=460095739]
+position = Vector2(-165, 0)
+polygon = PackedVector2Array(0, -30, 30, 29, -30, 29)
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="." unique_id=452100057]
+position = Vector2(168.00002, 1.1937118e-12)
+rotation = 3.1415927
+scale = Vector2(60, 60)
+mesh = SubResource("PrismMesh_w3am7")
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="." unique_id=1133947550]
+position = Vector2(168, 0)
+polygon = PackedVector2Array(0, -30, 30, 29, -30, 29)
