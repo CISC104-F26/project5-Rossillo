@@ -24,6 +24,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	is_dead = true
 	$"../Game Over Menu".show()
 	$"../Player Character".hide()
+	$"../Object Spawner/Timer".stop()
 
 
 
@@ -31,3 +32,4 @@ func _on_evil_triangle_body_entered(body: Node2D) -> void:
 	is_dead = true
 	$"../Game Over Menu".show()
 	$"../Player Character".hide()
+	$"../Object Spawner/Timer".stop()

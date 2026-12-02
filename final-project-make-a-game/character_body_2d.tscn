@@ -12,6 +12,7 @@
 size = Vector2(83.669304, 84.49968)
 
 [node name="Player Character" type="CharacterBody2D" unique_id=168353114]
+collision_mask = 3
 script = ExtResource("1_f50pn")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1794150414]

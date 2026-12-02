@@ -11,6 +11,7 @@ size = Vector2(60, 2)
 size = Vector2(1, 54)
 
 [node name="Obstacle Block" type="StaticBody2D" unique_id=1081868424]
+collision_layer = 2
 script = ExtResource("1_myv0v")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=2071718242]
@@ -22,8 +23,11 @@ position = Vector2(0, -29)
 shape = SubResource("RectangleShape2D_w3am7")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=196678770]
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=537344882]
 position = Vector2(-29.5, 0)
 shape = SubResource("RectangleShape2D_dhk28")
 debug_color = Color(0.97685426, 0.14505893, 0.12300054, 0.41960785)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

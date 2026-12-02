@@ -24,7 +24,7 @@ func _on_play_button_pressed() -> void:
 	$"../Evil Triangle".show()
 	$"../Evil Triangle".process_mode = Node.PROCESS_MODE_INHERIT
 	$"../Game Start Menu".hide()
-
+	$"../Object Spawner/Timer".start()
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()

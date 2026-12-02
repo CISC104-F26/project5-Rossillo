@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bovuo2g724wo8" path="res://one_wall_you_will_never_crawl!.tscn" id="7_671wp"]
 [ext_resource type="Script" uid="uid://bu1dd5c85id5e" path="res://object_catcher.gd" id="8_66tet"]
 [ext_resource type="PackedScene" uid="uid://bfbtvce3ojkwt" path="res://floating_platform.tscn" id="8_mo76n"]
+[ext_resource type="Script" uid="uid://bcw85k5mobghm" path="res://object_spawner.gd" id="12_671wp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w3am7"]
 size = Vector2(38, 784)
@@ -30,25 +31,18 @@ position = Vector2(576, 648)
 
 [node name="Obstacle Block" parent="." unique_id=1081868424 instance=ExtResource("3_gyfs4")]
 position = Vector2(1090, 604)
-movement_speed = 200
 
 [node name="MeshInstance2D" parent="Obstacle Block" index="0" unique_id=2071718242]
 position = Vector2(0, -1)
 
 [node name="The Three Amigos" parent="." unique_id=264700147 instance=ExtResource("5_qwutr")]
 position = Vector2(251, 780)
-movement_speed = 200
 
 [node name="Evil Triangle" parent="." unique_id=969383907 instance=ExtResource("6_hq1ik")]
 position = Vector2(802, 603)
-movement_speed = 200
 
 [node name="ONE WALL YOU WILL NEVER CRAWL!" parent="." unique_id=1400201941 instance=ExtResource("7_671wp")]
 position = Vector2(577, 786)
-movement_speed = 200
-
-[node name="Floating Platform" parent="." unique_id=1449734756 instance=ExtResource("8_mo76n")]
-position = Vector2(1082, 773)
 
 [node name="Game Start Menu" parent="." unique_id=956695853 instance=ExtResource("4_d5x1h")]
 
@@ -56,7 +50,7 @@ position = Vector2(1082, 773)
 visible = false
 
 [node name="Object Catcher" type="Area2D" parent="." unique_id=1365537953]
-position = Vector2(-95, 456)
+position = Vector2(-344, 456)
 script = ExtResource("8_66tet")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Object Catcher" unique_id=1128123013]
@@ -64,16 +58,26 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_w3am7")
 
 [node name="Object Spawner" type="Node2D" parent="." unique_id=1064570179]
-position = Vector2(1286, 313)
+position = Vector2(1248, 603)
+script = ExtResource("12_671wp")
+obstacle_1 = ExtResource("3_gyfs4")
+obstacle_2 = ExtResource("6_hq1ik")
+obstacle_3 = ExtResource("5_qwutr")
+obstacle_4 = ExtResource("7_671wp")
+obstacle_5 = ExtResource("8_mo76n")
 
 [node name="Timer" type="Timer" parent="Object Spawner" unique_id=1539964162]
+wait_time = 2.0
+
+[node name="Floating Platform" parent="." unique_id=1449734756 instance=ExtResource("8_mo76n")]
+position = Vector2(1048, 760)
 
 [connection signal="body_entered" from="Obstacle Block/Area2D" to="Player Character" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Evil Triangle" to="Player Character" method="_on_evil_triangle_body_entered"]
 [connection signal="area_entered" from="Object Catcher" to="Object Catcher" method="_on_area_entered"]
+[connection signal="timeout" from="Object Spawner/Timer" to="Object Spawner" method="_on_timer_timeout"]
 
 [editable path="Obstacle Block"]
 [editable path="The Three Amigos"]
 [editable path="Evil Triangle"]
 [editable path="ONE WALL YOU WILL NEVER CRAWL!"]
-[editable path="Floating Platform"]
