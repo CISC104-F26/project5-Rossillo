@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bovuo2g724wo8" path="res://one_wall_you_will_never_crawl!.tscn" id="7_671wp"]
 [ext_resource type="Script" uid="uid://bu1dd5c85id5e" path="res://object_catcher.gd" id="8_66tet"]
 [ext_resource type="PackedScene" uid="uid://bfbtvce3ojkwt" path="res://floating_platform.tscn" id="8_mo76n"]
+[ext_resource type="PackedScene" uid="uid://6hfj4rx63jad" path="res://pause_menu.tscn" id="9_mo76n"]
 [ext_resource type="Script" uid="uid://bcw85k5mobghm" path="res://object_spawner.gd" id="12_671wp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w3am7"]
@@ -45,6 +46,9 @@ position = Vector2(802, 603)
 position = Vector2(577, 786)
 
 [node name="Game Start Menu" parent="." unique_id=956695853 instance=ExtResource("4_d5x1h")]
+
+[node name="Pause Menu" parent="." unique_id=1504027756 instance=ExtResource("9_mo76n")]
+visible = false
 
 [node name="Game Over Menu" parent="." unique_id=705341871 instance=ExtResource("5_8mm7a")]
 visible = false
